@@ -12,21 +12,51 @@
 
 #include "libft/libft.h"
 
-void	ft_putunbr(unsigned int nbr)
+int	ft_putunbr_fd(unsigned int nbr, int fd)
 {
 	char	digit;
+	int		count;
 
+	count = 1;
 	if (nbr >= 10)
 	{
 		digit = (nbr % 10) + '0';
-		ft_putunbr(nbr / 10);
+		count += ft_putunbr_fd(nbr / 10, fd);
 	}
 	else
 		digit = nbr + '0';
-	ft_putchar_fd(digit, 1);
+	ft_putchar_fd(digit, fd);
+	return (count);
 }
 
-int	main()
+
+#include <stdio.h>
+int	ft_puthex_fd(unsigned int nbr, int fd, char x)
 {
-	ft_putunbr(4000000000);
+	char	c;
+	char	format;
+	int		count;
+
+	count = 1;
+	if (x == 'x')
+		format = 'a';
+	else
+		format = 'A';
+	if (nbr >= 16)
+		count += ft_puthex_fd(nbr / 16, fd, x);
+	if (nbr % 16 > 9)
+		c = (nbr % 16 - 10) + format;
+	else
+		c = nbr % 16 + '0';
+	ft_putchar_fd(c, fd);
+	return (count);
+}
+
+int	main(void)
+{
+	//printf("%x\n", -10);
+	int test = ft_puthex_fd(10, 1, 'x');
+	int	test2 = ft_puthex_fd(-10, 1, 'X');
+	ft_puthex_fd(0, 1, 'X');
+	printf("\n%d\n%d", test, test2);
 }
