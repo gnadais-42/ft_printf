@@ -13,13 +13,16 @@
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
 
-#include "libft/libft.h"
-#include <stdarg.h>
+# include "libft/libft.h"
+# include <stdarg.h>
 
-int ft_printf(const char *, ...);
+int	ft_printf(const char *format, ...);
 int	ft_putchar_count(char c);
 int	ft_putstr_count(char *str);
 int	ft_putnbr_count(int nbr);
 int	ft_putunbr_count(unsigned int nbr);
+int	ft_puthex_count(unsigned int nbr, char format);
+int	ft_putptr_count(void *ptr);
+int	conversion(char sign, va_list args);
 
 #endif

@@ -10,16 +10,26 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "../ft_printf.h"
 
-void conversion(char sign, va_list args)
+int	conversion(char sign, va_list args)
 {
+	int	count;
+
+	count = 0;
 	if (sign == '%')
-		ft_putchar_fd('%', 1);
+		count += ft_putchar_count('%');
 	else if (sign == 'c')
-		ft_putchar_fd(va_arg(args, int), 1);
+		count += ft_putchar_count(va_arg(args, int));
 	else if (sign == 's')
-		ft_putstr_fd(va_arg(args, char*), 1);
+		count += ft_putstr_count(va_arg(args, char *));
 	else if (sign == 'd' || sign == 'i')
-		ft_putnbr_fd(va_arg(args, int), 1);
+		count += ft_putnbr_count(va_arg(args, int));
+	else if (sign == 'x' || sign == 'X')
+		count += ft_puthex_count(va_arg(args, unsigned int), sign);
+	else if (sign == 'u')
+		count += ft_putunbr_count(va_arg(args, unsigned int));
+	else if (sign == 'p')
+		count += ft_putptr_count(va_arg(args, void *));
+	return (count);
 }

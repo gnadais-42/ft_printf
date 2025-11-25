@@ -19,7 +19,7 @@ int	ft_putstr_count(char *str)
 	if (!str)
 	{
 		write(1, "(null)", 6);
-		return (0);
+		return (6);
 	}
 	count = 0;
 	while (*str)

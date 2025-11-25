@@ -18,22 +18,22 @@ int	ft_putnbr_count(int nbr)
 	long	number;
 	int		count;
 
-	number = (long) number;
+	number = (long) nbr;
 	count = 1;
 	if (number < 0)
 	{
-		ft_putchar_fd('-', 1);
+		write(1, "-", 1);
 		number = -number;
 		count = 2;
 	}
 	if (number >= 10)
 	{
-		digit = nbr % 10 + '0';
-		count += ft_putnbr_count(nbr / 10);
+		digit = number % 10 + '0';
+		count += ft_putnbr_count(number / 10);
 	}
 	else
-		digit = nbr + '0';
-	ft_putchar_fd(digit, 1);
+		digit = number + '0';
+	write(1, &digit, 1);
 	return (count);
 }
 
@@ -50,6 +50,6 @@ int	ft_putunbr_count(unsigned int nbr)
 	}
 	else
 		digit = nbr + '0';
-	ft_putchar_fd(digit, 1);
+	write(1, &digit, 1);
 	return (count);
 }
